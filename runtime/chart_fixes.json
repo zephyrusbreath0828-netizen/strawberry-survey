@@ -1,0 +1,38 @@
+[
+ [
+  ".chart-svg { display: block; overflow: visible; width: 100%; height: auto; }",
+  ".chart-svg { display: block; overflow: visible; max-width: 100%; height: auto; }"
+ ],
+ [
+  ".chart-svg { display: block; overflow: visible; max-width: 100%; }",
+  ".chart-svg { display: block; overflow: visible; max-width: 100%; height: auto; }"
+ ],
+ [
+  "'<svg class=\"chart-svg\" width=\"'+w+'\" height=\"'+h+'\">'",
+  "'<svg class=\"chart-svg\" width=\"'+w+'\" height=\"'+h+'\" viewBox=\"0 0 '+w+' '+h+'\" preserveAspectRatio=\"xMidYMid meet\">'"
+ ],
+ [
+  ".gs-chart { display: block; overflow: visible; width: 100%; height: auto; }",
+  ".gs-chart { display: block; overflow: visible; max-width: 100%; height: auto; }"
+ ],
+ [
+  ".gs-chart { display: block; overflow: visible; max-width: 100%; }",
+  ".gs-chart { display: block; overflow: visible; max-width: 100%; height: auto; }"
+ ],
+ [
+  "'<svg class=\"gs-chart\" width=\"' + w + '\" height=\"' + h + '\">'",
+  "'<svg class=\"gs-chart\" width=\"' + w + '\" height=\"' + h + '\" viewBox=\"0 0 ' + w + ' ' + h + '\" preserveAspectRatio=\"xMidYMid meet\">'"
+ ],
+ [
+  "function buildTrend(rows){",
+  "function buildTrend(rows,wide){"
+ ],
+ [
+  "return '<div class=\"card\">'+head+lineChart({data:rows.map(function(r){return Number(r.cnt);}),xl:rows.map(function(r){return weekLabel(r.bucket);}),color:VIZ[0]})+'</div>'; }",
+  "var dims=wide?{w:1000,h:240}:{};\n      return '<div class=\"card\">'+head+lineChart({data:rows.map(function(r){return Number(r.cnt);}),xl:rows.map(function(r){return weekLabel(r.bucket);}),color:VIZ[0],w:dims.w,h:dims.h})+'</div>'; }"
+ ],
+ [
+  "push(buildTrend(rowsOf(byName[CONFIG.trend_chart.query])))",
+  "push(buildTrend(rowsOf(byName[CONFIG.trend_chart.query]), !CONFIG.group_chart))"
+ ]
+]

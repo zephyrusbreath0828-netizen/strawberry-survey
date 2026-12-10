@@ -1,0 +1,18 @@
+{
+  "name": "Strawberry Survey v1.0 — イチゴ野外調査",
+  "short_name": "イチゴ調査",
+  "description": "農研機構の標準調査項目に準拠したイチゴ圃場調査記録アプリ（オフライン対応）",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F2EC",
+  "theme_color": "#1F6B47",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

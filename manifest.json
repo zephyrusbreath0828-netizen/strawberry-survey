@@ -1,0 +1,25 @@
+{
+  "format": "agentbase-export",
+  "format_version": 1,
+  "runtime_version": "sha256:efa7455c146e7a4f",
+  "exported_at": "2026-12-10T16:56:34Z",
+  "workspace": {
+    "id": "05fa067e-9086-460d-b6a0-e3eab1264d72",
+    "name": "Strawberry Survey v1.0",
+    "palette": "plum",
+    "template_preview": false
+  },
+  "includes_sample_rows": true,
+  "sample_row_cap": 200,
+  "apps": [
+    {
+      "id": "d43da4e2-6e92-477f-a65a-5322b439a894",
+      "name": "Strawberry Survey v1.0",
+      "scope": "workspace",
+      "table_name": null,
+      "entry_file": "index.html",
+      "version": 4
+    }
+  ],
+  "skipped": []
+}

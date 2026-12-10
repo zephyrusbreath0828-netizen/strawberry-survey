@@ -1,0 +1,601 @@
+/* ============================================================
+   Palette themes — 4 directions, light + dark each.
+   Applied via [data-palette="..."] + [data-theme="..."] on <html>.
+   Each palette overrides: brand-*, ink-* temperature, viz, accent.
+   ============================================================ */
+
+/* The selectors target both root <html data-palette> and any
+   scoped subtree <div data-palette> within a single page. */
+
+/* ── A · Graphite (default) — Cobalt blue on warm stone ──── */
+[data-palette="graphite"][data-theme="light"],
+[data-palette="graphite"][data-frame-theme="light"] {
+  --brand-50:  #EEF2FF;
+  --brand-100: #DCE3FB;
+  --brand-300: #8FA4F0;
+  --brand-500: #3B5BDB;
+  --brand-600: #2F4BC7;
+  --brand-700: #243BA8;
+
+  --ink-0:   #FFFFFF;
+  --ink-25:  #FAFAF8;
+  --ink-50:  #F5F4F0;
+  --ink-100: #EFEDE7;
+  --ink-200: #E8E6E1;
+  --ink-300: #D6D3CC;
+  --ink-400: #A8A29E;
+  --ink-500: #78716C;
+  --ink-600: #57534E;
+  --ink-700: #3F3D3A;
+  --ink-800: #292724;
+  --ink-900: #1A1A17;
+
+  --accent-500: #C2410C;
+
+  --viz-1: #3B5BDB;
+  --viz-2: #C2410C;
+  --viz-3: #1EA381;
+  --viz-4: #A44393;
+  --viz-5: #B79332;
+  --viz-6: #444B58;
+}
+
+[data-palette="graphite"][data-theme="dark"],
+[data-palette="graphite"][data-frame-theme="dark"] {
+  --brand-50:  #1B2240;
+  --brand-100: #232C56;
+  --brand-300: #4A5FB8;
+  --brand-500: #6B85F0;
+  --brand-600: #8AA0F4;
+  --brand-700: #A8B8F7;
+
+  --ink-0:   #1A1A17;
+  --ink-25:  #0E0E0C;
+  --ink-50:  #1A1A17;
+  --ink-100: #232320;
+  --ink-200: #2D2D29;
+  --ink-300: #3D3D38;
+  --ink-400: #6B6B65;
+  --ink-500: #8A8A82;
+  --ink-600: #B5B3AC;
+  --ink-700: #D6D3CC;
+  --ink-800: #EAE7E0;
+  --ink-900: #F5F4F0;
+
+  --accent-500: #E07A47;
+
+  --viz-1: #6B85F0;
+  --viz-2: #E07A47;
+  --viz-3: #61D7B2;
+  --viz-4: #D36EBF;
+  --viz-5: #DEB95C;
+  --viz-6: #777C83;
+}
+
+/* ── B · Forest — Deep moss on warm parchment ─────────────── */
+[data-palette="forest"][data-theme="light"],
+[data-palette="forest"][data-frame-theme="light"] {
+  --brand-50:  #ECF2EE;
+  --brand-100: #D4E2DA;
+  --brand-300: #7FA68F;
+  --brand-500: #2F6B4F;
+  --brand-600: #265841;
+  --brand-700: #1D4632;
+
+  --ink-0:   #FFFFFE;
+  --ink-25:  #FBFAF5;
+  --ink-50:  #F4F2EB;
+  --ink-100: #EDEBE2;
+  --ink-200: #E2DFD3;
+  --ink-300: #CFCBBC;
+  --ink-400: #A39E8E;
+  --ink-500: #74715F;
+  --ink-600: #4E4C40;
+  --ink-700: #3A382F;
+  --ink-800: #26251F;
+  --ink-900: #161613;
+
+  --accent-500: #B07D2E;
+
+  --viz-1: #2F6B4F;
+  --viz-2: #745EAC;
+  --viz-3: #B79332;
+  --viz-4: #2591C4;
+  --viz-5: #C1657C;
+  --viz-6: #474331;
+}
+
+[data-palette="forest"][data-theme="dark"],
+[data-palette="forest"][data-frame-theme="dark"] {
+  --brand-50:  #14241C;
+  --brand-100: #1A2F25;
+  --brand-300: #4A8067;
+  --brand-500: #6CB390;
+  --brand-600: #88C5A7;
+  --brand-700: #A4D6BD;
+
+  --ink-0:   #1B1B15;
+  --ink-25:  #0F0F0B;
+  --ink-50:  #1A1A15;
+  --ink-100: #23231C;
+  --ink-200: #2D2D26;
+  --ink-300: #3F3E36;
+  --ink-400: #6B6957;
+  --ink-500: #8A876F;
+  --ink-600: #B5B196;
+  --ink-700: #D2CEB3;
+  --ink-800: #E8E3C9;
+  --ink-900: #F4F0D8;
+
+  --accent-500: #D4A263;
+
+  --viz-1: #6CB390;
+  --viz-2: #9E88DA;
+  --viz-3: #DEB95C;
+  --viz-4: #5ABDF2;
+  --viz-5: #F190A7;
+  --viz-6: #7E7A62;
+}
+
+/* ── C · Obsidian — True black with electric violet accent ── */
+[data-palette="obsidian"][data-theme="light"],
+[data-palette="obsidian"][data-frame-theme="light"] {
+  --brand-50:  #F0F0F2;
+  --brand-100: #DDDDE0;
+  --brand-300: #6B6B72;
+  --brand-500: #1A1A17;
+  --brand-600: #0F0F0D;
+  --brand-700: #050504;
+
+  --ink-0:   #FFFFFF;
+  --ink-25:  #F8F8F9;
+  --ink-50:  #F1F1F3;
+  --ink-100: #E8E8EB;
+  --ink-200: #DDDDE0;
+  --ink-300: #C2C2C7;
+  --ink-400: #8E8E94;
+  --ink-500: #6B6B72;
+  --ink-600: #48484E;
+  --ink-700: #2D2D32;
+  --ink-800: #18181C;
+  --ink-900: #0A0A0C;
+
+  --accent-500: #7C3AED;  /* electric violet */
+
+  --viz-1: #18181C;
+  --viz-2: #7C3AED;
+  --viz-3: #AD8604;
+  --viz-4: #3590BF;
+  --viz-5: #B64340;
+  --viz-6: #33A182;
+}
+
+[data-palette="obsidian"][data-theme="dark"],
+[data-palette="obsidian"][data-frame-theme="dark"] {
+  --brand-50:  #1A1A1F;
+  --brand-100: #232328;
+  --brand-300: #88888F;
+  --brand-500: #F4F4F5;
+  --brand-600: #FFFFFF;
+  --brand-700: #FFFFFF;
+
+  --ink-0:   #18181C;
+  --ink-25:  #0A0A0C;
+  --ink-50:  #131316;
+  --ink-100: #1D1D21;
+  --ink-200: #28282E;
+  --ink-300: #3A3A41;
+  --ink-400: #6B6B72;
+  --ink-500: #88888F;
+  --ink-600: #B0B0B6;
+  --ink-700: #D0D0D5;
+  --ink-800: #E8E8EA;
+  --ink-900: #F4F4F5;
+
+  --accent-500: #A78BFA;
+
+  --viz-1: #F4F4F5;
+  --viz-2: #A78BFA;
+  --viz-3: #D3AC41;
+  --viz-4: #64BCED;
+  --viz-5: #E66E68;
+  --viz-6: #6CD5B3;
+}
+
+/* ── D · Carbon — Steel blue + ember orange, true neutral ─── */
+[data-palette="carbon"][data-theme="light"],
+[data-palette="carbon"][data-frame-theme="light"] {
+  --brand-50:  #EEF2F6;
+  --brand-100: #D9E1EA;
+  --brand-300: #8AA0B6;
+  --brand-500: #475569;
+  --brand-600: #3A4658;
+  --brand-700: #2D3747;
+
+  --ink-0:   #FFFFFF;
+  --ink-25:  #F8F9FA;
+  --ink-50:  #F1F2F4;
+  --ink-100: #E7E9EC;
+  --ink-200: #DCDFE3;
+  --ink-300: #C1C5CC;
+  --ink-400: #8B919A;
+  --ink-500: #656B75;
+  --ink-600: #424852;
+  --ink-700: #2A2F38;
+  --ink-800: #181C23;
+  --ink-900: #0C0F14;
+
+  --accent-500: #EA580C;  /* ember */
+
+  --viz-1: #475569;
+  --viz-2: #EA580C;
+  --viz-3: #04A19B;
+  --viz-4: #8B54A2;
+  --viz-5: #79994D;
+  --viz-6: #266EC3;
+}
+
+/* Eclipse character overrides — applied at any data-palette="eclipse" scope.
+   Linear's signature: 13px body, tighter line-height, slightly larger radius. */
+[data-palette="eclipse"] {
+  --r-sm: 6px;   /* Linear uses 6-8px corners, not 4px */
+}
+[data-palette="eclipse"][data-frame-theme],
+[data-palette="eclipse"]:not([data-frame-theme]) {
+  /* nothing — body font-size override is handled inline by ScopedSales */
+}
+
+/* ── E · Eclipse — Linear-flavored, max-density dark workspace ─ */
+/* Designed dark-first; light mode is a near-monochrome fallback. */
+[data-palette="eclipse"][data-theme="light"],
+[data-palette="eclipse"][data-frame-theme="light"] {
+  --brand-50:  #EEF0FA;
+  --brand-100: #DCE0F4;
+  --brand-300: #9CA4E0;
+  --brand-500: #5E6AD2;
+  --brand-600: #4A56C0;
+  --brand-700: #3A45A0;
+
+  --ink-0:   #FFFFFF;
+  --ink-25:  #F7F8F8;
+  --ink-50:  #F1F1F2;
+  --ink-100: #E8E8EA;
+  --ink-200: #DDDDE0;
+  --ink-300: #BDBDC2;
+  --ink-400: #8A8F98;
+  --ink-500: #6B6F78;
+  --ink-600: #4A4D54;
+  --ink-700: #2E3036;
+  --ink-800: #1A1C20;
+  --ink-900: #08090A;
+
+  --accent-500: #5E6AD2;
+
+  --viz-1: #5E6AD2;
+  --viz-2: #B64340;
+  --viz-3: #BA9320;
+  --viz-4: #9B4E8C;
+  --viz-5: #48A260;
+  --viz-6: #797E87;
+}
+
+/* ── F · Aurora — Arctic teal on cool linen ───────────────── */
+[data-palette="aurora"][data-theme="light"],
+[data-palette="aurora"][data-frame-theme="light"] {
+  --brand-50:  #ECFAFB;
+  --brand-100: #CFF1F4;
+  --brand-300: #6FC9D2;
+  --brand-500: #0891B2;
+  --brand-600: #0E7490;
+  --brand-700: #155E75;
+
+  --ink-0:   #FFFFFF;
+  --ink-25:  #F6F9FA;
+  --ink-50:  #EEF3F5;
+  --ink-100: #E2E9EC;
+  --ink-200: #D5DCE0;
+  --ink-300: #BAC2C8;
+  --ink-400: #8A9298;
+  --ink-500: #5E6770;
+  --ink-600: #404952;
+  --ink-700: #2A323A;
+  --ink-800: #181D24;
+  --ink-900: #0A0E13;
+
+  --accent-500: #D97B2C;   /* warm sand */
+
+  --viz-1: #0891B2;
+  --viz-2: #D97B2C;
+  --viz-3: #5864BF;
+  --viz-4: #98518A;
+  --viz-5: #40A35C;
+  --viz-6: #7B8389;
+}
+[data-palette="aurora"][data-theme="dark"],
+[data-palette="aurora"][data-frame-theme="dark"] {
+  --brand-50:  #06283A;
+  --brand-100: #0A3A4F;
+  --brand-300: #2389A8;
+  --brand-500: #38BDC7;
+  --brand-600: #5BCFD7;
+  --brand-700: #80DEE3;
+
+  --ink-0:   #131A20;
+  --ink-25:  #0A0F14;
+  --ink-50:  #131A20;
+  --ink-100: #1D2530;
+  --ink-200: #28313D;
+  --ink-300: #3A4452;
+  --ink-400: #6B7682;
+  --ink-500: #8C97A1;
+  --ink-600: #B0B9C2;
+  --ink-700: #D0D6DC;
+  --ink-800: #E5E9ED;
+  --ink-900: #F1F4F7;
+
+  --accent-500: #F4A05F;
+
+  --viz-1: #38BDC7;
+  --viz-2: #F4A05F;
+  --viz-3: #808FEE;
+  --viz-4: #C67BB6;
+  --viz-5: #75D78D;
+  --viz-6: #7D8892;
+}
+
+/* ── G · Sand — Warm terracotta on bone ───────────────────── */
+[data-palette="sand"][data-theme="light"],
+[data-palette="sand"][data-frame-theme="light"] {
+  --brand-50:  #FBEDE3;
+  --brand-100: #F3D5BE;
+  --brand-300: #D89C6E;
+  --brand-500: #A0501F;
+  --brand-600: #88421A;
+  --brand-700: #6D3414;
+
+  --ink-0:   #FFFEFB;
+  --ink-25:  #FAF7F0;
+  --ink-50:  #F3EFE5;
+  --ink-100: #ECE6D7;
+  --ink-200: #DFD7C3;
+  --ink-300: #C8BEA5;
+  --ink-400: #9A8E72;
+  --ink-500: #6E6450;
+  --ink-600: #4A4234;
+  --ink-700: #322C22;
+  --ink-800: #1F1B15;
+  --ink-900: #100E0B;
+
+  --accent-500: #4A6BAA;   /* faded denim */
+
+  --viz-1: #A0501F;
+  --viz-2: #4A6BAA;
+  --viz-3: #2A9F9A;
+  --viz-4: #8C5D81;
+  --viz-5: #779A45;
+  --viz-6: #8B7F63;
+}
+[data-palette="sand"][data-theme="dark"],
+[data-palette="sand"][data-frame-theme="dark"] {
+  --brand-50:  #2A1A0F;
+  --brand-100: #3A2412;
+  --brand-300: #A87245;
+  --brand-500: #D88D5C;
+  --brand-600: #E5A175;
+  --brand-700: #EFB892;
+
+  --ink-0:   #1A1611;
+  --ink-25:  #100D08;
+  --ink-50:  #18140F;
+  --ink-100: #221D16;
+  --ink-200: #2D261D;
+  --ink-300: #3F3729;
+  --ink-400: #6E6450;
+  --ink-500: #8E8470;
+  --ink-600: #B5AB95;
+  --ink-700: #D2C9B5;
+  --ink-800: #E8E0CC;
+  --ink-900: #F4EDD9;
+
+  --accent-500: #7F95C8;
+
+  --viz-1: #D88D5C;
+  --viz-2: #7F95C8;
+  --viz-3: #67D2CC;
+  --viz-4: #B886AC;
+  --viz-5: #A7CD77;
+  --viz-6: #7F7562;
+}
+
+/* ── H · Plum — Creative violet on rose-tinted neutral ────── */
+[data-palette="plum"][data-theme="light"],
+[data-palette="plum"][data-frame-theme="light"] {
+  --brand-50:  #FAF0FE;
+  --brand-100: #EFDAFC;
+  --brand-300: #C998EE;
+  --brand-500: #9333EA;
+  --brand-600: #7E22CE;
+  --brand-700: #6B21A8;
+
+  --ink-0:   #FFFDFE;
+  --ink-25:  #FBF7FA;
+  --ink-50:  #F4EFF3;
+  --ink-100: #ECE5EA;
+  --ink-200: #DDD3DA;
+  --ink-300: #C2B5BD;
+  --ink-400: #9C8E97;
+  --ink-500: #6F646C;
+  --ink-600: #4D4448;
+  --ink-700: #322B2E;
+  --ink-800: #1E191B;
+  --ink-900: #0E0A0C;
+
+  --accent-500: #E11D74;   /* hot rose */
+
+  --viz-1: #9333EA;
+  --viz-2: #B64340;
+  --viz-3: #BA9320;
+  --viz-4: #1178A5;
+  --viz-5: #579F68;
+  --viz-6: #8D7F88;
+}
+[data-palette="plum"][data-theme="dark"],
+[data-palette="plum"][data-frame-theme="dark"] {
+  --brand-50:  #2A0F3D;
+  --brand-100: #3A1554;
+  --brand-300: #A26FD8;
+  --brand-500: #C58CF0;
+  --brand-600: #D4A6F4;
+  --brand-700: #E3C0F7;
+
+  --ink-0:   #1A1320;
+  --ink-25:  #0E0913;
+  --ink-50:  #15101C;
+  --ink-100: #1F1828;
+  --ink-200: #2A2233;
+  --ink-300: #3D3445;
+  --ink-400: #6E6478;
+  --ink-500: #8E8398;
+  --ink-600: #B4A9BC;
+  --ink-700: #D1C7D6;
+  --ink-800: #E7DEEB;
+  --ink-900: #F2EBF5;
+
+  --accent-500: #F084B6;
+
+  --viz-1: #C58CF0;
+  --viz-2: #E66E68;
+  --viz-3: #E1B850;
+  --viz-4: #4AA3D2;
+  --viz-5: #89D298;
+  --viz-6: #7F7489;
+}
+
+/* ── I · Mercury — Monochrome silver with gold accent ─────── */
+[data-palette="mercury"][data-theme="light"],
+[data-palette="mercury"][data-frame-theme="light"] {
+  --brand-50:  #F2F3F5;
+  --brand-100: #E1E3E8;
+  --brand-300: #8E939D;
+  --brand-500: #3F4651;
+  --brand-600: #2C323B;
+  --brand-700: #1E232A;
+
+  --ink-0:   #FFFFFF;
+  --ink-25:  #F9FAFB;
+  --ink-50:  #F2F3F5;
+  --ink-100: #E8EAEE;
+  --ink-200: #DCDFE4;
+  --ink-300: #C2C6CD;
+  --ink-400: #8E939D;
+  --ink-500: #636872;
+  --ink-600: #41464E;
+  --ink-700: #2A2E34;
+  --ink-800: #181B1F;
+  --ink-900: #0A0C0E;
+
+  --accent-500: #B89556;   /* champagne gold — used only on key metrics */
+
+  --viz-1: #3F4651;
+  --viz-2: #BB5752;
+  --viz-3: #407BC5;
+  --viz-4: #AD8604;
+  --viz-5: #825E93;
+  --viz-6: #4C9E84;
+}
+[data-palette="mercury"][data-theme="dark"],
+[data-palette="mercury"][data-frame-theme="dark"] {
+  --brand-50:  #1A1D22;
+  --brand-100: #23272D;
+  --brand-300: #8E939D;
+  --brand-500: #D8DCE2;
+  --brand-600: #E8EAEE;
+  --brand-700: #F2F3F5;
+
+  --ink-0:   #16181C;
+  --ink-25:  #0B0D0F;
+  --ink-50:  #131519;
+  --ink-100: #1C1F23;
+  --ink-200: #262A2F;
+  --ink-300: #383D43;
+  --ink-400: #6B7079;
+  --ink-500: #8E939D;
+  --ink-600: #B5BAC2;
+  --ink-700: #D2D6DC;
+  --ink-800: #E7EAEE;
+  --ink-900: #F2F4F6;
+
+  --accent-500: #D4B783;
+
+  --viz-1: #D8DCE2;
+  --viz-2: #EB827B;
+  --viz-3: #6AA7F4;
+  --viz-4: #D3AC41;
+  --viz-5: #AD87BF;
+  --viz-6: #80D1B5;
+}
+
+[data-palette="eclipse"][data-theme="dark"],
+[data-palette="eclipse"][data-frame-theme="dark"] {
+  --brand-50:  #161830;
+  --brand-100: #1F2241;
+  --brand-300: #4A56C0;
+  --brand-500: #7C86DE;
+  --brand-600: #9CA4E0;
+  --brand-700: #B8BCE5;
+
+  --ink-0:   #101113;       /* Card surface */
+  --ink-25:  #08090A;       /* App bg — true Linear black */
+  --ink-50:  #131418;
+  --ink-100: #181A1E;
+  --ink-200: #1F2023;       /* Hairline border */
+  --ink-300: #2A2C30;
+  --ink-400: #5C616A;
+  --ink-500: #8A8F98;
+  --ink-600: #B4B8BE;
+  --ink-700: #D0D2D6;
+  --ink-800: #E6E7E9;
+  --ink-900: #F7F8F8;
+
+  --accent-500: #7C86DE;
+
+  /* Linear philosophy: single brand color in graded shades, no rainbow */
+  --viz-1: #7C86DE;
+  --viz-2: #E66E68;
+  --viz-3: #E1B850;
+  --viz-4: #C978B8;
+  --viz-5: #7CD591;
+  --viz-6: #6A6F78;
+}
+
+[data-palette="carbon"][data-theme="dark"],
+[data-palette="carbon"][data-frame-theme="dark"] {
+  --brand-50:  #1A2230;
+  --brand-100: #232C3E;
+  --brand-300: #6E8499;
+  --brand-500: #94A8BD;
+  --brand-600: #B0C0D1;
+  --brand-700: #C7D3E0;
+
+  --ink-0:   #14181F;
+  --ink-25:  #0A0D12;
+  --ink-50:  #13161C;
+  --ink-100: #1C2028;
+  --ink-200: #262B34;
+  --ink-300: #383E48;
+  --ink-400: #6B7280;
+  --ink-500: #8B919A;
+  --ink-600: #B0B5BD;
+  --ink-700: #D0D4DA;
+  --ink-800: #E5E8EC;
+  --ink-900: #F1F3F6;
+
+  --accent-500: #FB7F35;
+
+  --viz-1: #94A8BD;
+  --viz-2: #FB7F35;
+  --viz-3: #59D4CD;
+  --viz-4: #B67ECF;
+  --viz-5: #A9CB7D;
+  --viz-6: #539AF2;
+}

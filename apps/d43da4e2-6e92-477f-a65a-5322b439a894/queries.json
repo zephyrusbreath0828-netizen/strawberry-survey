@@ -1,0 +1,79 @@
+{
+  "q_master_trials": {
+    "name": "q_master_trials",
+    "sql": "SELECT id, name, location, cropping_type, transplant_date::text AS transplant_date, note FROM trials ORDER BY id",
+    "params": [],
+    "description": "試験マスタ",
+    "is_mutation": false,
+    "visitor_can_run": false,
+    "visitor_table": null
+  },
+  "q_master_cultivars": {
+    "name": "q_master_cultivars",
+    "sql": "SELECT id, name, name_kana, note FROM cultivars ORDER BY id",
+    "params": [],
+    "description": "品種マスタ",
+    "is_mutation": false,
+    "visitor_can_run": false,
+    "visitor_table": null
+  },
+  "q_master_lines": {
+    "name": "q_master_lines",
+    "sql": "SELECT id, cultivar_id, name, note FROM lines ORDER BY id",
+    "params": [],
+    "description": "系統マスタ",
+    "is_mutation": false,
+    "visitor_can_run": false,
+    "visitor_table": null
+  },
+  "q_master_plants": {
+    "name": "q_master_plants",
+    "sql": "SELECT id, trial_id, cultivar_id, line_id, plot, transplant_date::text AS transplant_date, note FROM plants ORDER BY id",
+    "params": [],
+    "description": "株マスタ（QRコード値＝株ID）",
+    "is_mutation": false,
+    "visitor_can_run": false,
+    "visitor_table": null
+  },
+  "q_surveys": {
+    "name": "q_surveys",
+    "sql": "SELECT id, plant_id, survey_date::text AS survey_date, surveyor, growth_stage, leaf_age, attached_leaves, plant_height, canopy_height, petiole_length, petiole_diameter, leaflet_length, leaflet_width, crown_diameter, spad, flower_bud_date::text AS flower_bud_date, flowering_date::text AS flowering_date, flower_count, fruit_set_count, harvest_date::text AS harvest_date, fruit_count, total_yield, marketable_count, marketable_yield, avg_fruit_weight, avg_weight_manual, brix, dry_matter, notes, to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') AS created_at, to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') AS updated_at FROM surveys ORDER BY survey_date DESC, plant_id LIMIT 5000",
+    "params": [],
+    "description": "調査レコード全件（オフライン用ローカルキャッシュ、最大5000件）",
+    "is_mutation": false,
+    "visitor_can_run": false,
+    "visitor_table": null
+  },
+  "q_survey_meta": {
+    "name": "q_survey_meta",
+    "sql": "SELECT id, plant_id, survey_date::text AS survey_date, surveyor, growth_stage, leaf_age, attached_leaves, plant_height, canopy_height, petiole_length, petiole_diameter, leaflet_length, leaflet_width, crown_diameter, spad, flower_bud_date::text AS flower_bud_date, flowering_date::text AS flowering_date, flower_count, fruit_set_count, harvest_date::text AS harvest_date, fruit_count, total_yield, marketable_count, marketable_yield, avg_fruit_weight, avg_weight_manual, brix, dry_matter, notes, to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') AS created_at, to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') AS updated_at FROM surveys WHERE id = $1",
+    "params": [
+      {
+        "name": "id",
+        "type": "text",
+        "nullable": false,
+        "source": "page"
+      }
+    ],
+    "description": "1件の現在のサーバー値（競合検知・解決用）",
+    "is_mutation": false,
+    "visitor_can_run": false,
+    "visitor_table": null
+  },
+  "q_upsert_survey": {
+    "name": "q_upsert_survey",
+    "sql": "WITH src AS (\n  SELECT * FROM jsonb_populate_record(NULL::surveys, $1::jsonb)\n)\nINSERT INTO surveys (\n  id, plant_id, survey_date, surveyor, growth_stage,\n  leaf_age, attached_leaves, plant_height, canopy_height, petiole_length, petiole_diameter,\n  leaflet_length, leaflet_width, crown_diameter, spad,\n  flower_bud_date, flowering_date, flower_count, fruit_set_count,\n  harvest_date, fruit_count, total_yield, marketable_count, marketable_yield, avg_fruit_weight, avg_weight_manual,\n  brix, dry_matter, notes, created_at, updated_at\n)\nSELECT\n  id, plant_id, survey_date, surveyor, growth_stage,\n  leaf_age, attached_leaves, plant_height, canopy_height, petiole_length, petiole_diameter,\n  leaflet_length, leaflet_width, crown_diameter, spad,\n  flower_bud_date, flowering_date, flower_count, fruit_set_count,\n  harvest_date, fruit_count, total_yield, marketable_count, marketable_yield, avg_fruit_weight, COALESCE(avg_weight_manual, false),\n  brix, dry_matter, notes, COALESCE(created_at, CURRENT_TIMESTAMP), CURRENT_TIMESTAMP\nFROM src WHERE id IS NOT NULL\nON CONFLICT (plant_id, survey_date) DO UPDATE SET\n  surveyor = EXCLUDED.surveyor, growth_stage = EXCLUDED.growth_stage,\n  leaf_age = EXCLUDED.leaf_age, attached_leaves = EXCLUDED.attached_leaves, plant_height = EXCLUDED.plant_height,\n  canopy_height = EXCLUDED.canopy_height, petiole_length = EXCLUDED.petiole_length, petiole_diameter = EXCLUDED.petiole_diameter,\n  leaflet_length = EXCLUDED.leaflet_length, leaflet_width = EXCLUDED.leaflet_width, crown_diameter = EXCLUDED.crown_diameter,\n  spad = EXCLUDED.spad, flower_bud_date = EXCLUDED.flower_bud_date, flowering_date = EXCLUDED.flowering_date,\n  flower_count = EXCLUDED.flower_count, fruit_set_count = EXCLUDED.fruit_set_count,\n  harvest_date = EXCLUDED.harvest_date, fruit_count = EXCLUDED.fruit_count, total_yield = EXCLUDED.total_yield,\n  marketable_count = EXCLUDED.marketable_count, marketable_yield = EXCLUDED.marketable_yield,\n  avg_fruit_weight = EXCLUDED.avg_fruit_weight, avg_weight_manual = EXCLUDED.avg_weight_manual,\n  brix = EXCLUDED.brix, dry_matter = EXCLUDED.dry_matter, notes = EXCLUDED.notes,\n  updated_at = CURRENT_TIMESTAMP\nRETURNING id, plant_id, survey_date::text AS survey_date,\n  to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') AS updated_at",
+    "params": [
+      {
+        "name": "payload",
+        "type": "text",
+        "nullable": false,
+        "source": "page"
+      }
+    ],
+    "description": "",
+    "is_mutation": true,
+    "visitor_can_run": false,
+    "visitor_table": null
+  }
+}

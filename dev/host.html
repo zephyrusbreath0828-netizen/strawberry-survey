@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentBase local host</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --text:#1f2328; --muted:#667085; --border:#e4e7ec; --accent:#2563eb; --err:#b42318; --err-bg:#fef3f2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1115; --panel:#171a21; --text:#e6e8eb; --muted:#98a2b3; --border:#262b36; --accent:#60a5fa; --err:#f97066; --err-bg:#2a1414; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; background: var(--bg); color: var(--text); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  aside { width: 240px; flex: none; border-right: 1px solid var(--border); background: var(--panel); display: flex; flex-direction: column; }
+  aside h1 { font-size: 13px; margin: 0; padding: 14px 14px 4px; }
+  aside .ws { padding: 0 14px 10px; color: var(--muted); border-bottom: 1px solid var(--border); }
+  #apps { list-style: none; margin: 0; padding: 6px; overflow: auto; flex: 1; }
+  #apps a { display: block; padding: 7px 8px; border-radius: 6px; color: inherit; text-decoration: none; }
+  #apps a:hover { background: var(--bg); }
+  #apps a.active { background: var(--accent); color: #fff; }
+  #apps small { display: block; color: var(--muted); }
+  #apps a.active small { color: rgba(255,255,255,.8); }
+  aside .foot { padding: 10px 14px; border-top: 1px solid var(--border); color: var(--muted); }
+  main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  header { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--panel); }
+  header .title { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  header .status { color: var(--muted); }
+  button { font: inherit; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: inherit; cursor: pointer; }
+  #frame-wrap { flex: 1; position: relative; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+  #panel { max-height: 40%; overflow: auto; border-top: 1px solid var(--border); background: var(--panel); display: none; }
+  #panel.open { display: block; }
+  #panel .row { padding: 6px 12px; border-bottom: 1px solid var(--border); white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  #panel .row.error { color: var(--err); background: var(--err-bg); }
+  #panel .row .hint { display: block; color: var(--muted); font-family: inherit; }
+  .empty { padding: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+<aside>
+  <h1>AgentBase local host</h1>
+  <div class="ws" id="ws-name">Loading…</div>
+  <ul id="apps"></ul>
+  <div class="foot" id="db-status">Database: not loaded</div>
+</aside>
+<main>
+  <header>
+    <span class="title" id="app-title">No app selected</span>
+    <span class="status" id="app-status"></span>
+    <button type="button" id="btn-console">Console</button>
+    <button type="button" id="btn-panel">Errors</button>
+    <button type="button" id="btn-reload">Reload</button>
+  </header>
+  <div id="frame-wrap"><div class="empty" id="empty">Pick an app on the left.</div></div>
+  <div id="panel"></div>
+</main>
+<script src="host.js"></script>
+</body>
+</html>

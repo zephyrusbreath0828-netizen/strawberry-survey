@@ -1,0 +1,562 @@
+{
+  "tables": [
+    {
+      "table_name": "cultivars",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "name_kana",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "breeder",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_created_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_created_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "table_name": "lines",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "cultivar_id",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_created_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_created_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "table_name": "plants",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "trial_id",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "cultivar_id",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "line_id",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "plot",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "transplant_date",
+          "type": "date",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_created_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_created_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "table_name": "surveys",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "plant_id",
+          "type": "text",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "survey_date",
+          "type": "date",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "surveyor",
+          "type": "text",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "growth_stage",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "leaf_age",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "attached_leaves",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "plant_height",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "canopy_height",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "petiole_length",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "petiole_diameter",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "leaflet_length",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "leaflet_width",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "crown_diameter",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "spad",
+          "type": "numeric(6,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "flower_bud_date",
+          "type": "date",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "flowering_date",
+          "type": "date",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "flower_count",
+          "type": "integer",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "fruit_set_count",
+          "type": "integer",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "harvest_date",
+          "type": "date",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "fruit_count",
+          "type": "integer",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "total_yield",
+          "type": "numeric(8,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "marketable_count",
+          "type": "integer",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "marketable_yield",
+          "type": "numeric(8,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "avg_fruit_weight",
+          "type": "numeric(8,2)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "avg_weight_manual",
+          "type": "boolean",
+          "not_null": true,
+          "is_serial": false,
+          "default": "false"
+        },
+        {
+          "name": "brix",
+          "type": "numeric(5,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "dry_matter",
+          "type": "numeric(5,1)",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "is_serial": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "is_serial": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "_agentdb_created_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_created_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "table_name": "trials",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "not_null": true,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "cropping_type",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "transplant_date",
+          "type": "date",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "is_serial": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "_agentdb_created_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_created_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_by",
+          "type": "text",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        },
+        {
+          "name": "_agentdb_updated_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "is_serial": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ]
+    }
+  ]
+}

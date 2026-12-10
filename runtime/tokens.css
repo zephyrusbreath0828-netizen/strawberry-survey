@@ -1,0 +1,297 @@
+/* ============================================================
+   B-Suite Dashboard Design System — Tokens
+   Calm, executive, international SaaS visual register.
+   ============================================================ */
+
+@import url('https://rsms.me/inter/inter.css');
+
+:root {
+  /* ——— Brand ——— */
+  --brand-50:  #EEF2FF;
+  --brand-100: #DCE3FB;
+  --brand-200: #B9C7F7;
+  --brand-300: #8FA4F0;
+  --brand-400: #6580E6;
+  --brand-500: #3B5BDB;  /* Primary */
+  --brand-600: #2F4BC7;  /* Hover */
+  --brand-700: #243BA8;
+  --brand-800: #1B2D85;
+  --brand-900: #14215F;
+
+  /* ——— Warm Neutral (stone) ——— */
+  --ink-0:    #FFFFFF;
+  --ink-25:   #FAFAF8;   /* App bg */
+  --ink-50:   #F5F4F0;   /* Subtle row */
+  --ink-100:  #EFEDE7;   /* Hover */
+  --ink-200:  #E8E6E1;   /* Border */
+  --ink-300:  #D6D3CC;
+  --ink-400:  #A8A29E;   /* Muted text */
+  --ink-500:  #78716C;   /* Secondary text */
+  --ink-600:  #57534E;   /* Body */
+  --ink-700:  #3F3D3A;
+  --ink-800:  #292724;   /* Heading */
+  --ink-900:  #1A1A17;   /* Display */
+
+  /* ——— Semantic ——— */
+  --success-50:  #ECFDF5;
+  --success-500: #0F8A5E;
+  --success-700: #0A6B48;   /* Text on --success-50 (badges) */
+  --warn-50:     #FEF7EC;
+  --warn-500:    #B86E16;
+  --warn-700:    #8A5210;   /* -500 on -50 is 3.7:1; -700 clears AA */
+  --danger-50:   #FEF2F2;
+  --danger-500:  #B42318;
+  --danger-700:  #912018;
+  --info-50:     #EEF6FB;
+  --info-500:    #1F6FA8;
+  --info-700:    #175682;
+  /* Fills that carry white text or icons (buttons, dots, toast icons). Not
+     overridden in dark: the dark -500s are lifted for text on a dark card,
+     which makes them too light under white (danger would drop to 2.9:1). */
+  --success-600: #0A7A52;
+  --warn-600:    #9A5B10;
+  --danger-600:  #B42318;
+  --info-600:    #1F6FA8;
+  --accent-500:  #C2410C;  /* Editorial accent (sparingly) */
+
+  /* ——— Data viz palette (distinct hues, matched weight) ——— */
+  --viz-1: #3B5BDB;   /* Brand blue */
+  --viz-2: #C2410C;   /* Burnt orange */
+  --viz-3: #1EA381;   /* Teal */
+  --viz-4: #A44393;   /* Magenta */
+  --viz-5: #B79332;   /* Mustard */
+  --viz-6: #444B58;   /* Slate */
+
+  /* ——— Chart gridlines ———
+     Tuned per theme to the SAME contrast against the card (~1.9:1): visible
+     enough to read a value off, quiet enough to stay behind the data. Do NOT
+     reuse --ink-200 here — a border token lands near 1.25:1, which is below
+     the point where a gridline reliably renders on a dim or glossy screen, so
+     the same chart reads as "gridless" on one monitor and gridded on another.
+     Mixed from the ink scale so all 9 palettes follow without a per-palette
+     entry. */
+  --grid-line: color-mix(in srgb, var(--ink-900) 30%, var(--ink-0));
+
+  /* ——— Radii ——— */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-pill: 999px;
+
+  /* ——— Shadows ——— */
+  --shadow-flat:   0 0 0 1px rgba(26,26,23,0.06);
+  --shadow-card:   0 1px 2px rgba(26,26,23,0.04), 0 0 0 1px rgba(26,26,23,0.06);
+  --shadow-pop:    0 4px 12px rgba(26,26,23,0.06), 0 0 0 1px rgba(26,26,23,0.08);
+  --shadow-focus:  0 0 0 3px rgba(59,91,219,0.18);
+
+  /* ——— Layers ——— (sticky headers < overlays < menus < toasts) */
+  --z-sticky:  10;
+  --z-menu:    1050;   /* above overlays: menus open from inside dialogs and drawers */
+  --z-overlay: 1000;
+  --z-toast:   1100;
+
+  /* ——— Motion ——— CSS only; nothing waits on a transition (the preview
+     frame has no rAF), and prefers-reduced-motion zeroes them below. */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --ease:  cubic-bezier(.2, 0, 0, 1);
+
+  /* ——— Control heights ——— so buttons, inputs, tabs and chips line up */
+  --h-sm:    28px;
+  --h-md:    34px;
+  --h-badge: 22px;
+
+  /* ——— Spacing (8px grid) ——— */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* ——— Typography ——— */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-serif: 'Tiempos Text', 'Source Serif Pro', Georgia, serif;
+
+  /* feature toggles */
+  font-feature-settings: 'cv11', 'ss01', 'ss03', 'cv02';
+}
+
+/* Inter v4 var */
+@supports (font-variation-settings: normal) {
+  :root { --font-sans: 'Inter var', 'Inter', ui-sans-serif, system-ui, sans-serif; }
+}
+
+/* ——— Dark mode tokens ——— */
+[data-theme="dark"] {
+  --ink-0:    #1A1A17;
+  --ink-25:   #0E0E0C;   /* App bg */
+  --ink-50:   #1A1A17;   /* Subtle row */
+  --ink-100:  #232320;   /* Hover */
+  --ink-200:  #2D2D29;   /* Border */
+  --ink-300:  #3D3D38;
+  --ink-400:  #6B6B65;
+  --ink-500:  #8A8A82;
+  --ink-600:  #B5B3AC;
+  --ink-700:  #D6D3CC;
+  --ink-800:  #EAE7E0;
+  --ink-900:  #F5F4F0;
+
+  --brand-500: #6B85F0;
+  --brand-600: #8AA0F4;
+  --brand-50:  #1B2240;
+  --brand-100: #232C56;
+
+  /* Semantic, dark. -500 is lifted to >= 4.5:1 on the dark card; -50 is a
+     tint mixed onto the card, so it follows every palette's ink-0. */
+  --success-500: #3FC48F;
+  --success-700: #6FD8AC;
+  --warn-500:    #E3A24A;
+  --warn-700:    #EDBB76;
+  --danger-500:  #F0705F;
+  --danger-700:  #F59A8D;
+  --info-500:    #5BA8E0;
+  --info-700:    #8CC3EA;
+  --accent-500:  #E07A47;
+  --success-50:  color-mix(in srgb, var(--success-500) 16%, var(--ink-0));
+  --warn-50:     color-mix(in srgb, var(--warn-500) 16%, var(--ink-0));
+  --danger-50:   color-mix(in srgb, var(--danger-500) 16%, var(--ink-0));
+  --info-50:     color-mix(in srgb, var(--info-500) 16%, var(--ink-0));
+
+  --viz-1: #6B85F0;
+  --viz-2: #E07A47;
+  --viz-3: #61D7B2;
+  --viz-4: #D36EBF;
+  --viz-5: #DEB95C;
+  --viz-6: #777C83;
+
+  /* A dark card sits far lower on the luminance curve than a white one, so the
+     same mix ratio would over-shoot to ~2.6:1 here. 22% re-lands it at ~1.9:1,
+     matching light. */
+  --grid-line: color-mix(in srgb, var(--ink-900) 22%, var(--ink-0));
+
+  --shadow-flat:   0 0 0 1px rgba(255,255,255,0.06);
+  --shadow-card:   0 1px 2px rgba(0,0,0,0.30), 0 0 0 1px rgba(255,255,255,0.06);
+  --shadow-pop:    0 4px 12px rgba(0,0,0,0.40), 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+/* ——— Base reset ——— */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-800);
+  background-color: var(--ink-25);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* numbers feel quieter & aligned */
+.num, .num * { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum', 'cv11'; }
+
+/* ——— Type scale ——— */
+.t-display { font-size: 48px; line-height: 1.05; letter-spacing: -0.025em; font-weight: 500; color: var(--ink-900); }
+.t-h1      { font-size: 32px; line-height: 1.15; letter-spacing: -0.02em;  font-weight: 500; color: var(--ink-900); }
+.t-h2      { font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 500; color: var(--ink-800); }
+.t-h3      { font-size: 16px; line-height: 1.35; letter-spacing: -0.01em;  font-weight: 500; color: var(--ink-800); }
+.t-body    { font-size: 14px; line-height: 1.55; font-weight: 400; color: var(--ink-600); }
+.t-small   { font-size: 12.5px; line-height: 1.5; font-weight: 400; color: var(--ink-500); }
+.t-micro   { font-size: 11px;   line-height: 1.4; font-weight: 500; color: var(--ink-500); letter-spacing: 0.04em; text-transform: uppercase; }
+.t-mono    { font-family: var(--font-mono); font-size: 12px; color: var(--ink-500); letter-spacing: 0; }
+
+/* ——— Surfaces ——— */
+.surface {
+  background-color: var(--ink-0);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-card);
+}
+.surface-flat {
+  background-color: var(--ink-0);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-flat);
+}
+.surface-glass {
+  background: color-mix(in srgb, var(--ink-0) 70%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-card);
+}
+
+/* ——— Divider ——— */
+.divider { height: 1px; background-color: var(--ink-200); border: 0; }
+.vdivider { width: 1px; background-color: var(--ink-200); align-self: stretch; }
+
+/* ——— Buttons ——— */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 12px;
+  border-radius: var(--r-pill);
+  font: 500 13px/1 var(--font-sans);
+  letter-spacing: -0.005em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.btn-primary   { background-color: var(--brand-500); color: white; }
+.btn-primary:hover { background-color: var(--brand-600); }
+.btn-secondary { background-color: var(--ink-0); color: var(--ink-800); border-color: var(--ink-200); }
+.btn-secondary:hover { background-color: var(--ink-50); }
+.btn-ghost     { background: transparent; color: var(--ink-700); }
+.btn-ghost:hover { background-color: var(--ink-100); }
+.btn-danger    { background-color: var(--danger-600); color: white; }
+.btn-sm { height: 26px; padding: 0 10px; font-size: 12px; }
+.btn-lg { height: 38px; padding: 0 16px; font-size: 14px; }
+
+/* ——— Pills / Tabs ——— */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 10px;
+  border-radius: var(--r-pill);
+  font: 500 12px/1 var(--font-sans);
+  background-color: var(--ink-50); color: var(--ink-700);
+}
+.pill-active { background-color: var(--brand-50); color: var(--brand-700); }
+.pill-dot::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; opacity: 0.7;
+}
+
+/* ——— Card ——— */
+.card {
+  background-color: var(--ink-0);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-card);
+  padding: var(--s-5);
+}
+
+/* ——— Inputs ——— */
+.input {
+  height: 32px; padding: 0 10px;
+  background-color: var(--ink-0);
+  border: 1px solid var(--ink-200);
+  border-radius: var(--r-sm);
+  font: 400 13px/1 var(--font-sans);
+  color: var(--ink-800);
+}
+.input:focus { outline: 0; border-color: var(--brand-500); box-shadow: var(--shadow-focus); }
+
+/* ——— Status dot ——— */
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; }
+.dot-success { background-color: var(--success-500); }
+.dot-warn    { background-color: var(--warn-500); }
+.dot-danger  { background-color: var(--danger-500); }
+.dot-brand   { background-color: var(--brand-500); }
+.dot-muted   { background-color: var(--ink-400); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; }
+}

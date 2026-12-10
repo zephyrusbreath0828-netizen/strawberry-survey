@@ -1,0 +1,52 @@
+
+:root{
+  --bg:#f6f7f9; --bg-card:#ffffff; --bg-elev:#ffffff;
+  --text:#0f172a; --text-muted:#64748b; --border:#e9ebf0; --border-soft:#f1f2f5;
+  --accent:#2563eb; --green:#0ea271; --red:#e5484d; --yellow:#d97706;
+  /* Same token name the B-Suite kit uses, so a chart written against
+     --grid-line resolves in this theme too instead of falling back to a
+     hardcoded grey. Tuned to ~1.9:1 on this theme's --bg-card. */
+  --grid-line:#b0b7c2;
+  --radius-card:16px; --radius-ctrl:8px;
+  --shadow-card:0 1px 2px rgba(15,23,42,.04),0 2px 6px rgba(15,23,42,.06);
+  --shadow-hover:0 6px 18px rgba(15,23,42,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c111b; --bg-card:#141a26; --bg-elev:#141a26;
+    --text:#e8edf6; --text-muted:#94a3b8; --border:#222a3a; --border-soft:#1a2130;
+    --accent:#60a5fa; --green:#34d399; --red:#f87171; --yellow:#fbbf24;
+    /* Re-tuned, not reused: the same grey on this darker card would land
+       ~2.4:1 and read heavier than its light-mode counterpart. */
+    --grid-line:#434855;
+    --shadow-card:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.22);
+    --shadow-hover:0 10px 28px rgba(0,0,0,.38);
+  }
+}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  padding:28px; line-height:1.5;
+}
+.header{margin-bottom:22px;}
+.header h1{font-size:22px;font-weight:700;letter-spacing:-.01em;}
+.refresh-info{font-size:12px;color:var(--text-muted);font-variant-numeric:tabular-nums;}
+.dashboard{gap:18px;}
+.card{
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius-card); padding:22px; box-shadow:var(--shadow-card);
+  transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease;
+}
+.card-kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);}
+.kpi-label{font-size:13px;font-weight:500;color:var(--text-muted);margin-bottom:6px;}
+.kpi-value{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;}
+.kpi-value.good{color:var(--green);}
+.kpi-sub,.kpi-change{font-size:12px;color:var(--text-muted);margin-top:6px;}
+.kpi-change.positive{color:var(--green);}
+.kpi-change.negative{color:var(--red);}
+.card h2{font-size:13px;font-weight:600;color:var(--text-muted);letter-spacing:.01em;margin-bottom:16px;}
+.chart-wrap{height:300px;}
+.row-list li{padding:11px 0;border-bottom:1px solid var(--border-soft);font-size:13px;}
+.row-date{color:var(--text-muted);font-variant-numeric:tabular-nums;}
+.empty,#loading{color:var(--text-muted);}

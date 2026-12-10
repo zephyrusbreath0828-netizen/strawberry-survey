@@ -1,0 +1,11 @@
+{
+  "id": "d43da4e2-6e92-477f-a65a-5322b439a894",
+  "name": "Strawberry Survey v1.0",
+  "description": "イチゴ野外調査記録アプリ（NARO標準項目準拠・オフライン対応）",
+  "scope": "workspace",
+  "table_name": null,
+  "entry_file": "index.html",
+  "icon": "sprout",
+  "version": 4,
+  "status": "active"
+}

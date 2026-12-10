@@ -1,0 +1,17 @@
+{
+  "sidebar_items": [],
+  "app_groups": [],
+  "more_tables": [],
+  "table_views": {},
+  "table_recordpage_tabs": {},
+  "column_config": {},
+  "table_labels": {
+    "trials": "試験",
+    "cultivars": "品種",
+    "lines": "系統",
+    "plants": "株",
+    "surveys": "調査記録"
+  },
+  "table_charts": {},
+  "chat_collapsed": false
+}

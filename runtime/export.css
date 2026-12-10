@@ -1,0 +1,5 @@
+/* B-Suite dashboard export bar (export.js). */
+.gs-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gs-hero-side { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+/* Thumbnails and template previews show the dashboard, not its buttons. */
+html[data-preview="1"] .gs-actions { display: none; }
